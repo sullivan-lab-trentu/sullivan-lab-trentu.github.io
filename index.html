@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500&family=Montserrat:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=28">
+<link rel="stylesheet" href="css/site.css?v=30">
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sullivanlab.ca/">
@@ -282,7 +282,7 @@
   <p>Your CV should list your degrees with dates and research supervisors; key courses you have taken that relate to our research themes and approaches; your research experience, with your own role and the techniques you used; publications and presentations with DOIs or links; awards and fellowships; any experience mentoring or teaching others; and related work experience outside academic research. There is no page limit and no single correct format. For structure and sample CVs for science students, see <a href="https://students.ubc.ca/career/career-resources/curricula-vitae">UBC&rsquo;s guide to curricula vitae</a>. Leave out photos and personal details such as age, marital status, or citizenship. You may use AI tools to check grammar or translate, but the ideas, experience, and results in your answers must be your own. Generic answers do not advance; specific, context-rich answers are more impactful.</p>
   <p>Use of artificial intelligence: we use an AI tool approved by Trent University in the first round of review only, to check submissions against the basic requirements and for match with the group&rsquo;s research areas. Prof. Sullivan reviews the results and makes all decisions. Application data remain under the control of Trent University and are not disclosed beyond the University or used to enhance AI models or tools.</p>
   <p>Please apply by 31 December 2026 for full consideration; review continues into 2027 until the positions are filled. The form is the only way to apply for graduate, postdoctoral, and lab manager positions; we cannot reply to individual emails about these positions.</p>
-  <p>Trent University is actively committed to creating a diverse and inclusive campus community and encourages applications from all qualified candidates. Trent University offers accommodation for applicants with disabilities in its recruitment processes. If you require accommodation during the recruitment process or require an accessible version of a document/publication, please contact <a href="mailto:humanresources@trentu.ca">humanresources@trentu.ca</a>.</p>
+  <p>Trent University is actively committed to creating a diverse and inclusive campus community and encourages applications from all qualified candidates. Trent University offers accommodation for applicants with disabilities in its recruitment processes. If you require accommodation during the recruitment process or require an accessible version of a document/publication, please contact Human Resources at <a href="mailto:humanresources@trentu.ca">humanresources@trentu.ca</a> or <a href="tel:+17057481460">+1&nbsp;(705)&nbsp;748-1460</a>.</p>
   <!-- When the form is live, replace the paragraph below with: <p><a class="btn" href="FORM URL">Apply now</a></p> -->
   <p><strong>The application form will be posted here soon.</strong></p>
 </section>
@@ -316,6 +316,8 @@
   }
   function fit() {
     head.style.width = '';
+    /* Clear the band's fixed width first, so a width set for a wider window cannot stretch the layout */
+    if (news) { news.style.width = ''; news.style.maxWidth = ''; news.style.marginLeft = ''; news.style.justifySelf = ''; }
     if (window.matchMedia('(max-width: 720px)').matches) { matchNews(); return; }
     var full = head.getBoundingClientRect(), before = lines();
     if (before.right <= full.left) return;
@@ -334,11 +336,24 @@
   }
   function matchNews() {
     if (!news) return;
-    news.style.width = ''; news.style.maxWidth = '';
+    news.style.width = ''; news.style.maxWidth = ''; news.style.marginLeft = ''; news.style.justifySelf = '';
     if (window.matchMedia('(max-width: 720px)').matches) return;
-    var n = rows(news), w = Math.round(head.getBoundingClientRect().width);
+    var n = rows(news), w = Math.round(head.getBoundingClientRect().width), under = true;
     news.style.maxWidth = 'none'; news.style.width = w + 'px';
-    if (rows(news) > n) { news.style.width = ''; news.style.maxWidth = ''; }
+    if (rows(news) > n) { news.style.width = ''; news.style.maxWidth = ''; under = false; w = Math.round(news.getBoundingClientRect().width); }
+    /* Then shrinks the band to its longest line. Its left edge stays under the blue banner's,
+       unless the band needs to be wider than the banner; then it stays centred. */
+    var r = document.createRange(); r.selectNodeContents(news); var right = 0;
+    [].forEach.call(r.getClientRects(), function (rc) { if (rc.right > right) right = rc.right; });
+    var w2 = Math.ceil(right - news.getBoundingClientRect().left + parseFloat(getComputedStyle(news).paddingRight) + 2);
+    if (w2 < w) {
+      news.style.width = w2 + 'px';
+      while (rows(news) !== n && w2 < w) { w2 += 6; news.style.width = w2 + 'px'; }
+      if (rows(news) !== n) news.style.width = under ? w + 'px' : '';
+    }
+    if (!under) return;
+    news.style.justifySelf = 'start';
+    news.style.marginLeft = Math.round(head.getBoundingClientRect().left - news.getBoundingClientRect().left) + 'px';
   }
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
