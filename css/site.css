@@ -161,7 +161,7 @@ figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
 
 .wide-photo img { width: 100%; max-height: 520px; object-fit: cover; }
 .wide-photo figcaption { margin-top: 8px; }
-.campus-loop { margin-top: 12px; margin-bottom: 12px; }
+.campus-loop { clear: both; margin-top: 18px; margin-bottom: 24px; }
 .campus-loop video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 4px; background: #1f2a26; }
 
 /* Read more links */

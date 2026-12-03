@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500&family=Montserrat:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=33">
+<link rel="stylesheet" href="css/site.css?v=34">
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sullivanlab.ca/">
@@ -156,6 +156,50 @@
       <p>Trent University is a public university of about 14,000 students in Peterborough, southern Ontario, near Oshawa and Toronto. It is known across Canada for its strength in environmental research and education. It offered Canada&rsquo;s first bachelor&rsquo;s degree in environmental science and studies, and the Trent School of the Environment is one of the largest and most established undergraduate environmental institutions in the country. Trent&rsquo;s Strategic Research Plan names healthy and sustainable communities and environments as a priority, and freshwater science is a long-standing strength.</p>
       <p>Research at Trent is concentrated in the same areas. Trent holds 12 federally funded research chairs, most in environmental fields, and hosts 19 research institutes, centres, and groups. Trent ranks in the top five among Canadian undergraduate universities for publications in the natural sciences and engineering, and in climate change research (Research Infosource 2025). It also ranks third in Ontario among mid-size universities for faculty awards (Maclean&rsquo;s 2027).</p>
       <p>Trent&rsquo;s <a href="https://www.trentu.ca/wqc/">Water Quality Centre</a> is the most comprehensive mass spectrometry facility in Canada, with 13 mass spectrometers. These instruments complement the new CFI-funded laboratories and instruments for our group at Trent, and Fleming College&rsquo;s Centre for Advancement of Water and Wastewater Technologies is in the same region.<br>The <a href="https://www.trentu.ca/cemc/">Canadian Environmental Modelling Centre</a>, <a href="https://www.trentu.ca/ori/node/101">Trent Farm Research Centre</a>, and <a href="https://sites.google.com/view/tewt-at-trent/home">Trent Environmental Wind Tunnel</a> are also valuable resources available to us at Trent.<br>Trent is <strong class="key">interdisciplinary by design</strong>. Its scale makes collaboration easy among chemists, physicists, environmental scientists, social scientists, biologists, and materials scientists, which is crucial for advancing environmental research and sustainable solutions.</p>
+      <figure class="campus-loop">
+        <div style="position: relative">
+          <video id="campus-loop" muted autoplay playsinline preload="auto" aria-label="Short silent montage of Trent's Symons Campus: rowing on the Otonabee River, a science building at dusk, researchers in the lab, a research garden, and the river from above" src="https://trentu.widen.net/content/sgasat0sad/mp4/Trent-main-homepage-video.mp4?quality=hd&amp;u=963kki" style="position: relative; transition: opacity 0.6s"></video>
+          <video id="campus-loop-b" muted playsinline preload="auto" aria-hidden="true" src="https://trentu.widen.net/content/sgasat0sad/mp4/Trent-main-homepage-video.mp4?quality=hd&amp;u=963kki" style="position: absolute; inset: 0; height: 100%; opacity: 0; transition: opacity 0.6s"></video>
+        </div>
+        <figcaption>Scenes from Trent University&rsquo;s Symons Campus. Video: Trent University.</figcaption>
+      </figure>
+      <script>
+      /* Plays selected shots from Trent's homepage video on a loop, cross-fading between them.
+         Two copies of the video alternate: the next shot is cued in the hidden copy, then faded in.
+         In and out points sit clear of the dissolves in Trent's own edit. */
+      (function () {
+        var a = document.getElementById('campus-loop'), b = document.getElementById('campus-loop-b');
+        if (!a || !b) return;
+        var shots = [[0.1, 3.8], [29.8, 32.8], [40.3, 41.9], [49.0, 51.7], [37.2, 39.4], [57.2, 61.8]];
+        var FADE = 0.6;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          a.removeAttribute('autoplay'); a.pause(); b.style.display = 'none';
+          a.addEventListener('loadedmetadata', function () { a.currentTime = shots[0][0]; });
+          return;
+        }
+        var cur = a, nxt = b, i = 0, busy = false;
+        a.addEventListener('loadedmetadata', function () { a.currentTime = shots[0][0]; a.play().catch(function () {}); });
+        b.addEventListener('loadedmetadata', function () { b.currentTime = shots[1][0]; });
+        (function tick() {
+          /* hold the outgoing shot on its last clean frame if the fade runs long */
+          if (busy && !cur.paused && cur.currentTime >= shots[i][1]) cur.pause();
+          if (!busy && !cur.paused && cur.currentTime >= shots[i][1] - FADE) {
+            busy = true;
+            var k = (i + 1) % shots.length;
+            nxt.style.zIndex = 2; cur.style.zIndex = 1;
+            nxt.play().catch(function () {});
+            nxt.style.opacity = 1;
+            setTimeout(function () {
+              cur.pause(); cur.style.opacity = 0;
+              var old = cur; cur = nxt; nxt = old; i = k;
+              nxt.currentTime = shots[(i + 1) % shots.length][0];
+              busy = false;
+            }, FADE * 1000);
+          }
+          requestAnimationFrame(tick);
+        })();
+      })();
+      </script>
       <h3>Living in Peterborough</h3>
       <p>Peterborough is a mid-sized city on the Otonabee River in the Kawartha Lakes region, with 134 lakes nearby. The Symons Campus spans both banks of the river, part of the Trent&ndash;Severn Waterway, and the Rotary Greenway Trail links campus to downtown. Downtown Toronto and Toronto Pearson International Airport are each about 90 minutes away by car; Ottawa is three hours away and Montreal five. GO buses run from campus 12 times a day and connect with GO trains to Toronto&rsquo;s Union Station at Oshawa, and FlixBus runs direct to Pearson. The cost of living, especially housing, is significantly lower than in Toronto, and lakes, trails, and provincial parks are close by.</p>
     </div>
@@ -222,51 +266,6 @@
     <p>Undergraduates do not use the application form below. To discuss research opportunities, first talk with your program director, then email <a href="https://www.trentu.ca/chemistry/faculty-research/faculty">Prof. Ryan Sullivan</a>.</p>
   </article>
 </section>
-
-<figure class="wrap campus-loop">
-  <div style="position: relative">
-    <video id="campus-loop" muted autoplay playsinline preload="auto" aria-label="Short silent montage of Trent's Symons Campus: rowing on the Otonabee River, a science building at dusk, researchers in the lab, a research garden, and the river from above" src="https://trentu.widen.net/content/sgasat0sad/mp4/Trent-main-homepage-video.mp4?quality=hd&amp;u=963kki" style="position: relative; transition: opacity 0.6s"></video>
-    <video id="campus-loop-b" muted playsinline preload="auto" aria-hidden="true" src="https://trentu.widen.net/content/sgasat0sad/mp4/Trent-main-homepage-video.mp4?quality=hd&amp;u=963kki" style="position: absolute; inset: 0; height: 100%; opacity: 0; transition: opacity 0.6s"></video>
-  </div>
-  <figcaption>Scenes from Trent University&rsquo;s Symons Campus. Video: Trent University.</figcaption>
-</figure>
-<script>
-/* Plays selected shots from Trent's homepage video on a loop, cross-fading between them.
-   Two copies of the video alternate: the next shot is cued in the hidden copy, then faded in.
-   In and out points sit clear of the dissolves in Trent's own edit. */
-(function () {
-  var a = document.getElementById('campus-loop'), b = document.getElementById('campus-loop-b');
-  if (!a || !b) return;
-  var shots = [[0.1, 3.8], [29.8, 32.8], [40.3, 41.9], [49.0, 51.7], [37.2, 39.4], [57.2, 61.8]];
-  var FADE = 0.6;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    a.removeAttribute('autoplay'); a.pause(); b.style.display = 'none';
-    a.addEventListener('loadedmetadata', function () { a.currentTime = shots[0][0]; });
-    return;
-  }
-  var cur = a, nxt = b, i = 0, busy = false;
-  a.addEventListener('loadedmetadata', function () { a.currentTime = shots[0][0]; a.play().catch(function () {}); });
-  b.addEventListener('loadedmetadata', function () { b.currentTime = shots[1][0]; });
-  (function tick() {
-    /* hold the outgoing shot on its last clean frame if the fade runs long */
-    if (busy && !cur.paused && cur.currentTime >= shots[i][1]) cur.pause();
-    if (!busy && !cur.paused && cur.currentTime >= shots[i][1] - FADE) {
-      busy = true;
-      var k = (i + 1) % shots.length;
-      nxt.style.zIndex = 2; cur.style.zIndex = 1;
-      nxt.play().catch(function () {});
-      nxt.style.opacity = 1;
-      setTimeout(function () {
-        cur.pause(); cur.style.opacity = 0;
-        var old = cur; cur = nxt; nxt = old; i = k;
-        nxt.currentTime = shots[(i + 1) % shots.length][0];
-        busy = false;
-      }, FADE * 1000);
-    }
-    requestAnimationFrame(tick);
-  })();
-})();
-</script>
 
 <section class="wrap section" id="apply">
   <h2>How to apply</h2>
