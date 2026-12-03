@@ -14,7 +14,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 124px; }
 body {
   margin: 0;
-  font: 18px/1.65 "Nunito Sans", Arial, sans-serif;
+  font: 1.125rem/1.65 "Nunito Sans", Arial, sans-serif;
   color: var(--ink);
   background: var(--white);
 }
@@ -32,8 +32,14 @@ h1, h2, h3 { line-height: 1.25; color: var(--heading); }
 h2 { font-size: 1.7rem; margin: 0 0 18px; }
 h3 { font-size: 1.15rem; margin: 0 0 8px; }
 @media (min-width: 721px) { h3 { font-size: 1.3rem; } }
+/* Laptops and monitors: larger body text for shorter, easier lines; sub-headings stay above it */
+@media (min-width: 1024px) { body { font-size: 1.25rem; } h3 { font-size: 1.4rem; } h4 { font-size: 1.25rem; } }
 h4 { font-size: 1rem; margin: 18px 0 6px; color: var(--heading); }
 p { margin: 0 0 14px; }
+/* Key terms at the start of line-broken points in long paragraphs */
+strong.key { font-weight: 600; color: #24694c; }
+/* Coloured terms without extra weight, for lists inside sentences */
+span.term { color: #24694c; }
 .small { font-size: 0.9rem; color: var(--muted); }
 
 /* Header: white name row, blue menu ribbon */
@@ -203,7 +209,7 @@ figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
 
 /* Phones */
 @media (max-width: 720px) {
-  body { font-size: 17px; }
+  body { font-size: 1.0625rem; }
   .hero h1 { font-size: 1.4rem; }
   .hero p { font-size: 1.05rem; margin-bottom: 12px; }
   .themes, .two-col, .videos { grid-template-columns: 1fr; }
