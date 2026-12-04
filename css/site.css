@@ -1,7 +1,7 @@
 /* Sullivan Lab site. Colours from the Trent University brand guide (2024). */
 :root {
   --green: #154734;   /* Trent Green */
-  --blue: #5b7f95;    /* Trent Blue */
+  --blue: #517891;    /* Trent Blue */
   --heading: #2f5d8a; /* deeper blue for headings */
   --ink: #1f2a26;
   --muted: #5a6661;
@@ -14,12 +14,13 @@
 html { scroll-behavior: smooth; scroll-padding-top: 124px; }
 body {
   margin: 0;
-  font: 1.125rem/1.65 "Nunito Sans", Arial, sans-serif;
+  font: 1.125rem/1.55 "Nunito Sans", Arial, sans-serif;
   color: var(--ink);
   background: var(--white);
 }
 img { max-width: 100%; height: auto; display: block; }
-a { color: var(--blue); }
+/* Links: a darker Trent Blue, so they read clearly and meet contrast on white and tinted sections */
+a { color: #3d6680; }
 a:hover { color: var(--green); }
 
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
@@ -37,9 +38,9 @@ h3 { font-size: 1.15rem; margin: 0 0 8px; }
 h4 { font-size: 1rem; margin: 18px 0 6px; color: var(--heading); }
 p { margin: 0 0 14px; }
 /* Key terms at the start of line-broken points in long paragraphs */
-strong.key { font-weight: 600; color: #24694c; }
+strong.key { font-weight: 600; color: #1f4e5f; }
 /* Coloured terms without extra weight, for lists inside sentences */
-span.term { color: #24694c; }
+span.term { color: #1f4e5f; }
 .small { font-size: 0.9rem; color: var(--muted); }
 
 /* Header: white name row, blue menu ribbon */
