@@ -263,8 +263,8 @@ figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
   .hero h1 { font-size: clamp(1.6rem, 7.1vw, 2.1rem); line-height: 1.15; margin-bottom: 6px; }
   .hero .tagline { font-size: clamp(1.12rem, 5vw, 1.45rem); margin-bottom: 0; }
   .hero-text .wrap > .hero-head + .hero-news { margin-top: 14px; }
-  .hero .hero-text .hero-news { font-size: 1rem; text-wrap: balance; line-height: 1.5; padding: 9px 12px; margin-bottom: 0; }
-  .hero-cta { display: block; width: max-content; margin: 8px 0 0; padding: 9px 14px; font-size: 0.9rem; line-height: 1.4; }
+  .hero .hero-text .hero-news { font-size: 0.92rem; text-wrap: pretty; line-height: 1.4; padding: 8px 12px; margin-bottom: 0; }
+  .hero-cta { display: block; width: max-content; margin: 6px 0 0; padding: 7px 12px; font-size: 0.88rem; line-height: 1.4; }
   h2 { font-size: 1.5rem; text-wrap: balance; }
 }
 @media (max-width: 720px) {
