@@ -1,4 +1,4 @@
-Report from the last change to the list (7 December 2026).
+Report from the last change to the list (21 December 2026).
 142 works from OpenAlex; 77 kept; 65 dropped.
 
 Dropped (add a DOI to publications-include.txt to restore one):
